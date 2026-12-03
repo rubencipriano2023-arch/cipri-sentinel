@@ -6,7 +6,7 @@
 
 ## What can be published now
 
-The source-code repository can be published as an **independent thesis-style research software prototype**, provided the owner confirms the MIT licence, final author metadata and public security contact. The source release is prepared for the existing GitHub repository; repository visibility and final browser-side review remain owner-controlled. The current package contains source code, architecture documentation, tests, data-collection tools, a synthetic-only pipeline fixture and an experimental protocol.
+The source-code repository can be published as an **independent thesis-style research software prototype**, provided the owner confirms the MIT licence, final author metadata and public security contact. The source release is prepared for the existing GitHub repository; repository visibility and final browser-side review remain owner-controlled. The repository contains source code, architecture documentation, tests, data-collection tools, a deterministic synthetic-data generator for pipeline verification and an experimental protocol.
 
 ## What must not be claimed yet
 
