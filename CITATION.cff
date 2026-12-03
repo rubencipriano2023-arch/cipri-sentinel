@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this independent research software release."
+title: "CIPRI SENTINEL: An Explainable Vulnerability Prioritization Research Platform"
+type: software
+version: 1.1.0
+date-released: 2026-12-03
+license: MIT
+authors:
+  - given-names: "Rúben"
+    family-names: "Cipriano"
+keywords:
+  - cybersecurity
+  - vulnerability management
+  - vulnerability prioritization
+  - EPSS
+  - CVSS
+  - machine learning
+  - explainability
+abstract: >-
+  Independent cybersecurity research software prototype for registering,
+  enriching, auditing and experimentally prioritizing software vulnerabilities.
+  Includes a FastAPI service, React dashboard, public-source collection tools
+  and a temporally validated machine-learning benchmark. A deterministic
+  generator creates synthetic records only for software pipeline verification.
+  Empirical research conclusions have not yet been established.

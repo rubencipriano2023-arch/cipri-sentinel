@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a reproducible defect. Never include secrets or private vulnerability data.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include credentials, tokens, customer data, internal IPs or non-public vulnerability details. For security issues use SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: Project version
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour and sanitized logs
+    validations:
+      required: true
