@@ -4,7 +4,7 @@
 
 CIPRI SENTINEL is an independent thesis-style research and vulnerability-management platform for explainable vulnerability prioritization. It combines a FastAPI backend, a React/TypeScript dashboard, public threat-intelligence enrichment, CSV ingestion, audit events and an offline experimental ML benchmark.
 
-> **Research and safety notice:** this is an independent research prototype and decision-support application. It is not a certified vulnerability scanner, SOC platform, penetration-testing tool or substitute for professional security assessment. The live risk score is a transparent weighted heuristic, not a probability of compromise. The included ML data is synthetic and for software verification only. No scientific hypothesis has been supported by the synthetic metrics.
+> **Research and safety notice:** this is an independent research prototype and decision-support application. It is not a certified vulnerability scanner, SOC platform, penetration-testing tool or substitute for professional security assessment. The live risk score is a transparent weighted heuristic, not a probability of compromise. A deterministic generator can create synthetic data locally for software verification only; the generated CSV is not committed to this repository. No scientific hypothesis has been supported by the synthetic metrics.
 
 ## Independent academic status
 
@@ -161,7 +161,7 @@ python evaluate_prioritization.py datasets/synthetic_temporal_demo.csv \
   --source-description "Fabricated pipeline smoke test only"
 ```
 
-The synthetic dataset contains 300 fabricated records. It verifies parsing, timestamp checks, label governance, temporal purging, training and metric generation. Its metrics are not scientific evidence and must not be used in the thesis.
+Running the generator creates 300 fabricated records locally. It verifies parsing, timestamp checks, label governance, temporal purging, training and metric generation. Its metrics are not scientific evidence and must not be used in the thesis.
 
 ### Required research dataset fields
 
@@ -185,7 +185,8 @@ pip install -r backend/requirements.txt -r ml-engine/requirements.txt
 python -m pytest -q
 python -m compileall -q backend ml-engine scripts
 bash -n scripts/bootstrap_macos.sh
-python scripts/verify_release.py
+python scripts/verify_release.py --write  # create the local SHA-256 manifest on first use
+python scripts/verify_release.py          # verify it on subsequent runs
 ```
 
 The release-preparation environment passed 50 Python tests, byte-compilation, shell syntax, JSON/YAML parsing and TypeScript/TSX syntax transpilation. A complete npm install/type-check/Vite production build could not be completed because npm registry access timed out. Docker was not available for a container build test. See `FINAL_DELIVERY.md` and `RELEASE_NOTES_1.1.0.md` for the precise verification record.
