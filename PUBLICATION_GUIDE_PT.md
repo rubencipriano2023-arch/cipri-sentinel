@@ -14,7 +14,7 @@ O CIPRI SENTINEL é um projeto independente de Engenharia de Software e Ciberseg
 1. Confirma que aceitas a licença MIT em `LICENSE`. Com MIT, outras pessoas podem reutilizar e adaptar o código, inclusive comercialmente, preservando o aviso de copyright e a licença.
 2. Revê o nome de autor em `CITATION.cff` e o contacto de segurança no perfil GitHub.
 3. Mantém fora do repositório `.env`, `.local-admin-credentials.txt`, bases de dados locais, tokens, snapshots internos e dados de clientes.
-4. Confirma que `RELEASE_MANIFEST.json` está atualizado através de `python scripts/verify_release.py`.
+4. Na primeira utilização, gera o manifesto local com `python scripts/verify_release.py --write`; em execuções posteriores, verifica-o com `python scripts/verify_release.py`.
 5. Executa os testes e o build frontend no teu Mac antes de anunciar a aplicação como validada em produção.
 
 ## Enviar o código
@@ -44,6 +44,7 @@ Usa o fluxo de autenticação seguro do GitHub. Nunca coloques tokens em comando
 ## Verificação técnica antes do anúncio
 
 ```bash
+python3 scripts/verify_release.py --write
 python3 scripts/verify_release.py
 python3 -m pip install -r backend/requirements.txt -r ml-engine/requirements.txt
 python3 -m pytest -q
