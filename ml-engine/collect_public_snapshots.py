@@ -133,7 +133,7 @@ def validate_epss_gzip(payload: bytes, expected_date: date) -> tuple[int, str]:
     data_lines = [line for line in lines if line.strip() and not line.startswith("#")]
     reader = csv.DictReader(data_lines)
     expected_columns = {"cve", "epss", "percentile"}
-    if not reader.fieldnames or not expected_columns.issubset(set(reader.fieldnames))"):
+    if not reader.fieldnames or not expected_columns.issubset(set(reader.fieldnames)):
 
         raise ValueError("EPSS CSV must contain cve, epss and percentile columns")
 
