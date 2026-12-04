@@ -142,7 +142,7 @@ def main() -> int:
     if args.write:
         manifest = build_manifest(root)
         (root / MANIFEST_NAME).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        print(f"Wrote {MANIFEST_NAME}: {manifest['file_count_excluding_manifest']} files, version {version}")
+        print(f"Wrote {MANIFEST_NAME}: {manifest['file_count_excluding_manifest']} files, version {manifest['version']}")
 
     ok, errors = verify_manifest(root)
     if not ok:
